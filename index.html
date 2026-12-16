@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ascord Labs – Make Every Small Business Digital</title>
+<meta name="description" content="Ascord Labs is an Indian digital solutions agency: websites, software, branding, marketing, tech support and business automation for small businesses across India.">
+<meta property="og:title" content="Ascord Labs – Make Every Small Business Digital">
+<meta property="og:description" content="Smart technology, creative solutions, real business growth. Serving all India.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/logo/ascord-logo.png">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="assets/logo/ascord-logo.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="loader"><img src="assets/logo/ascord-logo.png" alt="Ascord Labs"></div>
+
+<header class="nav">
+  <a href="#home" class="brand"><img src="assets/logo/ascord-logo.png" alt="Ascord Labs logo"><span>Ascord Labs</span></a>
+  <button class="burger" id="burger" aria-label="Menu" aria-expanded="false">☰</button>
+  <nav id="menu">
+    <a href="#home">Home</a><a href="#about">About</a><a href="#services">Services</a><a href="#products">Products</a><a href="#pricing">Pricing</a><a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main>
+<section id="home" class="hero">
+  <img class="hero-logo" src="assets/logo/ascord-logo.png" alt="Ascord Labs logo">
+  <h1>Make Every Small Business Digital.</h1>
+  <p class="sub">Smart Technology. Creative Solutions. Real Business Growth.</p>
+  <p class="lead">Ascord Labs helps individuals, startups and businesses grow with professional digital services, technology solutions, automation and creative innovation.</p>
+  <div class="btns">
+    <a class="btn primary" href="#services">Explore Services</a>
+    <a class="btn" href="#order" data-consult>Get a Free Consultation</a>
+    <a class="btn wa" href="https://wa.me/917239049795" target="_blank" rel="noopener">Contact on WhatsApp</a>
+  </div>
+</section>
+
+<section id="about" class="sec">
+  <h2>About Ascord Labs</h2>
+  <p class="lead">Ascord Labs is a digital problem-solving agency focused on helping small businesses and individuals adopt modern technology. Our services cover digital development, creative branding, marketing, technical support and business automation.</p>
+  <div class="grid two">
+    <div class="glass"><h3>Mission</h3><p>To make every small business digitally capable through affordable and practical technology.</p></div>
+    <div class="glass"><h3>Vision</h3><p>To become a trusted technology and digital solutions partner for businesses across India.</p></div>
+  </div>
+  <p class="muted">Founder: Mohd Anas · Pataunja, Farrukhabad, Uttar Pradesh · Serving all India · Innovation Through Research.</p>
+</section>
+
+<section id="services" class="sec">
+  <h2>Services</h2>
+  <p class="muted">All prices are indicative starting prices in INR. Final pricing depends on requirements, complexity, hardware and delivery scope.</p>
+  <input id="search" type="search" placeholder="Search services…" aria-label="Search services">
+  <div id="chips" class="chips"></div>
+  <div id="svcGrid" class="grid"></div>
+</section>
+
+<section id="products" class="sec">
+  <h2>Ascord Digital Products</h2>
+  <p class="muted">Previews below are illustrative mockups, not real screenshots. Prices are starting prices.</p>
+  <div id="prodGrid" class="grid"></div>
+</section>
+
+<section id="order" class="sec">
+  <h2>Order or request a quote</h2>
+  <div class="glass wiz">
+    <div class="steps" id="stepBar"></div>
+
+    <div class="step" data-s="1">
+      <label>Category<select id="fCat"></select></label>
+      <label>Service<select id="fSvc"></select></label>
+      <label>Quantity<input id="fQty" type="number" min="1" max="100" value="1"></label>
+      <p class="muted" id="priceNote"></p>
+    </div>
+
+    <div class="step" data-s="2" hidden>
+      <label>Full name *<input id="fName" autocomplete="name" maxlength="80"></label>
+      <label>Mobile number *<input id="fPhone" inputmode="numeric" maxlength="10" placeholder="10-digit number"></label>
+      <label>Email (optional)<input id="fEmail" type="email" maxlength="100"></label>
+      <label>City / State *<input id="fLoc" maxlength="80"></label>
+      <label>Project description *<textarea id="fReq" rows="4" maxlength="1500"></textarea></label>
+      <input id="fHp" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    </div>
+
+    <div class="step" data-s="3" hidden>
+      <div id="summary" class="summary"></div>
+      <div id="payChoice" hidden>
+        <label>Payment method
+          <select id="fMethod"><option>UPI QR</option><option>UPI App</option></select>
+        </label>
+        <div class="payrow">
+          <div>
+            <canvas id="qrBox" class="qrc" hidden></canvas>
+            <div id="qrDyn" class="qrc"></div>
+            <small class="muted">Amount-specific QR</small>
+          </div>
+          <div>
+            <img class="qrimg" src="assets/payment/official-qr.jpg" alt="Official Ascord Labs payment QR">
+            <small class="muted">Official static QR (enter the amount yourself)</small>
+          </div>
+        </div>
+        <p>UPI ID: <b id="upiId">anasaitools-1@okicici</b></p>
+        <div class="btns">
+          <a class="btn primary" id="payApp" href="#">PAY VIA UPI APP</a>
+          <button class="btn" type="button" id="cpUpi">Copy UPI ID</button>
+          <button class="btn" type="button" id="cpLink">Copy Payment Link</button>
+          <button class="btn" type="button" id="dlQr">Download QR</button>
+        </div>
+        <p class="muted">After paying, enter your details below. Payments are verified manually by Ascord Labs; clicking Pay does not confirm payment.</p>
+        <label>UTR / Transaction reference<input id="fUtr" maxlength="30"></label>
+        <label>Payment date<input id="fPayDate" type="date"></label>
+        <label>Amount paid (₹)<input id="fPaid" type="number" min="1" step="0.01"></label>
+      </div>
+    </div>
+
+    <div id="msg" role="alert" class="msg" hidden></div>
+    <div class="btns">
+      <button class="btn" type="button" id="back">Back</button>
+      <button class="btn primary" type="button" id="next">Next</button>
+    </div>
+  </div>
+  <div id="done" class="glass" hidden></div>
+</section>
+
+<section id="pricing" class="sec">
+  <h2>Pricing</h2>
+  <p class="lead">Every service card shows its starting price. Pick a service above and the order form totals your amount automatically (starting price × quantity). Custom-quote services are quoted after we review your requirements, with no payment needed to ask.</p>
+  <h3>FAQ</h3>
+  <details><summary>How do I pay?</summary><p>By UPI, using the QR code or the UPI app button. Ascord Labs checks each payment manually before confirming your order.</p></details>
+  <details><summary>Are the prices final?</summary><p>No. They are starting prices; the final price depends on scope, complexity and hardware.</p></details>
+  <details><summary>Do you serve customers outside Farrukhabad?</summary><p>Yes, we serve customers across India. Hardware-related services are coordinated and depend on your location.</p></details>
+  <details><summary>What happens after I submit?</summary><p>Your inquiry is emailed to Ascord Labs and we contact you on the mobile number you provide.</p></details>
+</section>
+
+<section id="contact" class="sec">
+  <h2>Contact</h2>
+  <div class="glass">
+    <h3>ASCORD LABS</h3>
+    <p>Make Every Small Business Digital.</p>
+    <p>Phone: <a href="tel:+917239049795">+91 7239049795</a><br>
+    Email: <a href="mailto:ascordlabs@gmail.com">ascordlabs@gmail.com</a><br>
+    Location: Pataunja, Farrukhabad, Uttar Pradesh, India.</p>
+    <div class="btns">
+      <a class="btn" href="tel:+917239049795">Call Now</a>
+      <a class="btn wa" href="https://wa.me/917239049795" target="_blank" rel="noopener">WhatsApp Now</a>
+      <a class="btn primary" href="#order">Send Inquiry</a>
+      <a class="btn" href="https://maps.app.goo.gl/ZG2XqABhgypjKYp36" target="_blank" rel="noopener">Get Directions</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <img src="assets/logo/ascord-logo.png" alt="Ascord Labs" height="40">
+  <p><b>ASCORD LABS</b> · Make Every Small Business Digital. · Innovation Through Research.</p>
+  <p>Technology • Creativity • Business Solutions</p>
+  <p><a href="#" data-pol="privacy">Privacy Policy</a> · <a href="#" data-pol="terms">Terms &amp; Conditions</a> · <a href="#" data-pol="refund">Refund &amp; Cancellation</a></p>
+  <p class="muted">© <span id="yr"></span> Ascord Labs</p>
+</footer>
+
+<dialog id="pol"><div id="polBody"></div><button class="btn" onclick="this.parentNode.close()">Close</button></dialog>
+
+<a id="waFloat" class="float" href="https://wa.me/917239049795" target="_blank" rel="noopener" aria-label="WhatsApp">WA</a>
+<button id="toTop" class="float top" aria-label="Back to top">↑</button>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4.4.1/dist/email.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
